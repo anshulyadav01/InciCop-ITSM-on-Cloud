@@ -1,0 +1,35 @@
+# Compiled output & build directories
+target/
+**/target/
+dist/
+**/dist/
+build/
+out/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
