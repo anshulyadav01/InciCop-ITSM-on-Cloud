@@ -1,0 +1,51 @@
+server:
+  port: ${NOTIFICATION_SERVICE_PORT:8083}
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${NOTIFICATION_DB_NAME:notification_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 3
+          multiplier: 2.0
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-256-bit-secret-key-for-local-dev-only}
+  rabbitmq:
+    exchange: incicop.events.exchange
+    dlx: incicop.events.dlx
+    dlq: incicop.notifications.dlq
+    queues:
+      incident-assigned: incicop.notifications.incident-assigned.queue
+      incident-resolved: incicop.notifications.incident-resolved.queue
+    routing-keys:
+      incident-assigned: incident.assigned
+      incident-resolved: incident.resolved
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
