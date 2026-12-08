@@ -94,3 +94,12 @@ This document catalogs every meaningful source and configuration file across Inc
 - `frontend/src/components/*` — `AppLayout`, `ProtectedRoute`, `StatusBadge`, `PriorityBadge`, `StatCard`.
 - `frontend/src/pages/*` — `LoginPage`, `RegisterPage`, `DashboardPage`, `UserDashboard`, `EngineerDashboard`, `AdminDashboard`, `CreateIncidentPage`, `IncidentDetailPage`, `NotificationsPage`, `ProfilePage`.
 - `frontend/src/styles/global.css` — Consistent responsive SaaS design system CSS.
+
+---
+
+## Documentation (`docs/` & `README.md`)
+
+- `README.md` — Project overview, architecture diagram, setup, API summary, and testing guide.
+- `docs/STARTUP_DOCUMENTATION.md` — Ordered startup table with ports, URLs, and PowerShell commands.
+- `docs/*.md` — Architecture, system design, database design, API docs, lifecycle rules, RabbitMQ events, auth, local setup, testing, troubleshooting, interview prep, and project status.
+- `docs/file-reference/**/*.md` — Dedicated deep-dive references for core files.

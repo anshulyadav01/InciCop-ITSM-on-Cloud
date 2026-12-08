@@ -228,6 +228,7 @@ See [TESTING_GUIDE.md](file:///e:/InciCop/docs/TESTING_GUIDE.md) for details.
 - [RabbitMQ Events](file:///e:/InciCop/docs/RABBITMQ_EVENTS.md)
 - [Authentication & Authorization](file:///e:/InciCop/docs/AUTHENTICATION_AND_AUTHORIZATION.md)
 - [Local Setup](file:///e:/InciCop/docs/LOCAL_SETUP.md)
+- [Startup Documentation](file:///e:/InciCop/docs/STARTUP_DOCUMENTATION.md)
 - [Testing Guide](file:///e:/InciCop/docs/TESTING_GUIDE.md)
 - [Troubleshooting](file:///e:/InciCop/docs/TROUBLESHOOTING.md)
 - [File Documentation](file:///e:/InciCop/docs/FILE_DOCUMENTATION.md)
