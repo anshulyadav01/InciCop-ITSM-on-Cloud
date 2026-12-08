@@ -1,0 +1,41 @@
+server:
+  port: ${INCIDENT_SERVICE_PORT:8082}
+
+spring:
+  application:
+    name: incident-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${INCIDENT_DB_NAME:incident_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-256-bit-secret-key-for-local-dev-only}
+  rabbitmq:
+    exchange: incicop.events.exchange
+    routing-keys:
+      incident-assigned: incident.assigned
+      incident-resolved: incident.resolved
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
